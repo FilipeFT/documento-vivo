@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Cria um documento vivo inicial, sem perguntas (convenção em vez de configuração):
+"""Documento Vivo — motor v1.2.0 — init.py
+
+Cria um documento vivo inicial, sem perguntas (convenção em vez de configuração):
 
     python3 motor/init.py
 
@@ -86,9 +88,9 @@ def tutorial(r):
                "Marque \"a conferir\" no que ainda falta verificar."],
               ["pagina"], "O botão no rodapé deste painel leva às referências ligadas a este bloco."),
         bloco("u5", "uso", "Salvar e exportar", "O conteúdo publicado é o do arquivo documento.xml; o que se edita na página fica no navegador até ser exportado.",
-              ["\"Exportar dados (JSON)\" baixa tudo o que está na página.",
+              ["\"Exportar dados (XML)\" baixa tudo o que está na página, no mesmo formato do documento.xml.",
                "\"Restaurar conteúdo original\" volta ao publicado (com Desfazer).",
-               "Quando a página é publicada de novo com conteúdo diferente, a cópia local antiga é substituída — exporte antes."],
+               "Quando a página é publicada de novo com conteúdo diferente, ela avisa e oferece exportar as suas alterações antes de sincronizar."],
               ["pagina", "xml"]),
         # --- raia livre: a estrutura (build de administração)
         bloco("s1", "estrutura", "Build de administração", "Mudar a estrutura (telas, raias, sistemas, elos) é tarefa da página de administração.",
@@ -114,12 +116,12 @@ def tutorial(r):
                "Exporte (bloco 5) e envie o arquivo para quem administra o documento."],
               ["pagina"]),
         bloco("c2", "colaborar", "Comparar e adotar", "Na página de administração, uma proposta é comparada com o documento atual, item a item.",
-              ["\"Comparar proposta (JSON)\" lista as diferenças: + novo, − removido, ~ alterado.",
+              ["\"Comparar proposta (XML ou JSON)\" lista as diferenças: + novo, − removido, ~ alterado.",
                "Marque o que deve entrar e clique em \"Adotar selecionadas\".",
                "Se a combinação não formar um documento válido, nada muda; \"↺ Desfazer\" volta atrás."],
               ["admin"]),
         bloco("c3", "colaborar", "Gravar e publicar", "O que foi feito na página só fica permanente quando volta ao documento.xml.",
-              [f"Exporte e rode, na pasta motor/: {build} --de-json arquivo.json",
+              ["O arquivo exportado já é um documento completo: ponha-o no lugar do documento.xml e gere a página (o build confere tudo).",
                "Ou, na administração, \"Exportar documento.xml\" baixa o arquivo pronto (e \"Exportar template\", só a estrutura, para outro documento do mesmo tipo).",
                "Ou edite o documento.xml num editor de texto — o build confere tudo.",
                f"{build} gera {r['slug']}.html, a página para publicar."],
@@ -133,7 +135,7 @@ def tutorial(r):
                "Comentado: é o melhor guia para editar o XML à mão."], ["xml", "build"]),
         bloco("a3", "arquivos", "build.py", "Gera a página a partir do documento.xml e confere tudo antes.",
               [f"{build}  (página publicada)", f"{build} --admin  (administração)",
-               "--de-json arquivo.json  (grava um export no documento.xml)"], ["build"]),
+               "--de-json arquivo.json  (grava no documento.xml um export antigo, em JSON)"], ["build"]),
         bloco("a4", "arquivos", "init.py", "Cria um documento novo — foi ele que criou este.",
               ["python3 motor/init.py", "Cria outro documento como este (documento-vivo-2, -3…) em documentos/."], ["build"]),
     ]
@@ -202,11 +204,11 @@ def tutorial(r):
     siglas = {
         "XML": {"expansao": "Extensible Markup Language — o formato do documento.xml", "url": "https://www.w3.org/XML/", "status": "ok"},
         "XSD": {"expansao": "XML Schema Definition — a gramática do documento.xsd", "url": "https://www.w3.org/XML/Schema", "status": "ok"},
-        "JSON": {"expansao": "JavaScript Object Notation — o formato dos arquivos exportados pela página", "url": "https://www.json.org/json-pt.html", "status": "ok"},
+        "JSON": {"expansao": "JavaScript Object Notation — o formato das exportações antigas, de antes do XML", "url": "https://www.json.org/json-pt.html", "status": "ok"},
         "HTML": {"expansao": "HyperText Markup Language — o formato da página gerada", "status": "ok"},
     }
 
-    meta = {"slug": r["slug"], "titulo": r["titulo"], "icone": r["icone"], "subtitulo": r["descricao"],
+    meta = {"slug": r["slug"], "versao": "0.1.0", "titulo": r["titulo"], "icone": r["icone"], "subtitulo": r["descricao"],
             "margem": [], "atualizado": datetime.date.today().isoformat(),
             "apresentacao": {
                 "titulo": "Bem-vindo ao seu documento vivo",
